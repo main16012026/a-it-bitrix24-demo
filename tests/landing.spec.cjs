@@ -4,7 +4,7 @@ test("desktop: load, language switch, theme persistence, segments and eligibilit
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 960 });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page).toHaveTitle(/A-IT.*Битрикс24/);
   await expect(page.locator(".mockDashboard")).toBeVisible();
   await expect(page.locator(".trustStrip")).toContainText("Золотой партнёр Битрикс24");
@@ -40,7 +40,7 @@ test("desktop: load, language switch, theme persistence, segments and eligibilit
 
 test("desktop: all primary navigation anchors and package/license cards work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
-  await page.goto("/");
+  await page.goto("./");
   for (const id of ["license", "packages", "check", "tanis", "request"]) {
     const link = page.locator('a[href="#' + id + '"]').first();
     if (await link.count()) {
@@ -62,7 +62,7 @@ test("mobile: menu, language, no overflow, and all mobile package tabs", async (
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("#mobileMenuToggle")).toBeVisible();
 
   await page.locator("#mobileMenuToggle").click();
@@ -102,7 +102,7 @@ test("mobile: menu, language, no overflow, and all mobile package tabs", async (
 
 test("lead form enforces required name, phone and consent without sending an enquiry", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("./");
   const form = page.locator("#leadForm");
   expect(await form.evaluate(el => el.checkValidity())).toBe(false);
   await expect(page.locator("#leadName")).toHaveAttribute("required", "");
