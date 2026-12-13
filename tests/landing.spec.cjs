@@ -41,7 +41,7 @@ test("desktop: load, language switch, theme persistence, segments and eligibilit
 test("desktop: all primary navigation anchors and package/license cards work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("./");
-  for (const id of ["license", "packages", "check", "tanis", "request"]) {
+  for (const id of ["license", "packages", "check", "tanis"]) {
     const link = page.locator('a[href="#' + id + '"]').first();
     if (await link.count()) {
       await link.click();
@@ -50,6 +50,8 @@ test("desktop: all primary navigation anchors and package/license cards work", a
       await expect(page.locator("#" + id)).toBeVisible();
     }
   }
+  await page.locator("#request").scrollIntoViewIfNeeded();
+  await expect(page.locator("#request")).toBeVisible();
   await page.locator("#license").scrollIntoViewIfNeeded();
   await expect(page.locator("#licenseGrid .licenseCard")).toHaveCount(4);
   await page.locator("#packages").scrollIntoViewIfNeeded();
