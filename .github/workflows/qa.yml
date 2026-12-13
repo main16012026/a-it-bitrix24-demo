@@ -29,6 +29,23 @@ jobs:
         run: npm install
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Wait for GitHub Pages deployment
+        run: |
+          SITE_URL="https://main16012026.github.io/a-it-bitrix24-demo/"
+          ready=0
+          for attempt in $(seq 1 36); do
+            if curl -fsS "$SITE_URL" -o /tmp/a-it-demo.html && grep -q "A-IT" /tmp/a-it-demo.html; then
+              echo "GitHub Pages is serving the landing page."
+              ready=1
+              break
+            fi
+            echo "Landing page is not live yet (attempt $attempt/36). Waiting 10 seconds..."
+            sleep 10
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "GitHub Pages did not serve the landing page within 6 minutes."
+            exit 1
+          fi
       - name: Run desktop and mobile tests
         run: npm run test:e2e
       - name: Upload Playwright report
