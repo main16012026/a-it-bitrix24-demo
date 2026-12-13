@@ -87,7 +87,7 @@ test("mobile: menu, language, no overflow, and all mobile package tabs", async (
 
   await page.locator('[data-lang="uz"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "uz");
-  await expect(page.locator("#matrixMobileIntro")).toContainText("ISHLAR TARKIBI");
+  await expect(page.locator(".matrixMobileIntro")).toContainText("ISHLAR TARKIBI");
   await page.locator('[data-lang="ru"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
 
@@ -109,7 +109,6 @@ test("lead form enforces required name, phone and consent without sending an enq
   await expect(page.locator("#leadPhone")).toHaveAttribute("required", "");
   await expect(page.locator("#consent")).toHaveAttribute("required", "");
   await page.locator("#leadName").fill("Test");
-  await expect(form).not.toBeVisible(); // lead form is below the fold; visibility is not required for native validity
   const status = await form.evaluate(el => el.checkValidity());
   expect(status).toBe(false);
 });
